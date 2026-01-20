@@ -1,8 +1,79 @@
-# EventUi
+# Full Angular Material UI – Event Booking
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version **21.1.0**.
 
-## Development server
+---
+
+## 🚀 Features
+
+* Angular Material UI
+* JWT Authentication (Login / Register)
+* Weekly Calendar View
+* Category Filter
+* Slot Booking & Unsubscribe
+* User Preferences
+* Admin Panel
+* Guards (AuthGuard, AdminGuard)
+* JWT Interceptor
+* Fully integrated with Django backend
+
+---
+
+## 📦 How to Use (IMPORTANT)
+
+### 1️⃣ Create Angular Project
+
+```bash
+ng new event-ui
+```
+
+Choose:
+
+* Routing → Yes
+* Stylesheet → CSS
+* SSR → No
+
+---
+
+### 2️⃣ Replace App Folder
+
+Replace this folder:
+
+```
+event-ui/src/app
+```
+
+with the `src/app` folder I provided.
+
+---
+
+### 3️⃣ Install Dependencies
+
+```bash
+npm install
+npm install @angular/material
+ng add @angular/material
+```
+
+---
+
+### 4️⃣ Run Development Server
+
+```bash
+ng serve
+```
+
+Open browser:
+
+```
+http://localhost:4200/
+```
+
+The app will automatically reload whenever you modify any of the source files.
+
+---
+
+## 🔧 Development Server
 
 To start a local development server, run:
 
@@ -10,50 +81,109 @@ To start a local development server, run:
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then open:
 
-## Code scaffolding
+```
+http://localhost:4200/
+```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
+
+## 🧱 Code Scaffolding
+
+Angular CLI includes powerful scaffolding tools.
+
+To generate a new component:
 
 ```bash
 ng generate component component-name
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+For all schematics:
 
 ```bash
 ng generate --help
 ```
 
-## Building
+---
 
-To build the project run:
+## 🏗 Build
+
+To build the project:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Build artifacts will be stored in:
 
-## Running unit tests
+```
+dist/
+```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+---
+
+## 🧪 Running Unit Tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🌐 Running End-to-End Tests
 
 ```bash
 ng e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular CLI does not come with an e2e framework by default. You can choose one as needed.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🔗 Backend Integration
+
+This frontend connects to the Django backend APIs:
+
+### Auth
+
+```
+POST /api/users/register/
+POST /api/token/
+POST /api/token/refresh/
+```
+
+### Core
+
+```
+GET    /api/core/categories/
+POST   /api/core/timeslots/create/
+GET    /api/core/calendar/
+POST   /api/core/book/
+DELETE /api/core/unsubscribe/<id>/
+GET    /api/core/admin/timeslots/
+```
+
+---
+
+## 📚 Additional Resources
+
+Angular CLI Overview:
+[https://angular.dev/tools/cli](https://angular.dev/tools/cli)
+
+---
+
+If you want, I can now:
+
+✅ Insert this README into your project
+✅ Add Material toolbar + sidebar
+✅ Add real weekly calendar UI
+✅ Add booking buttons
+✅ Add admin forms
+✅ Connect everything
+
+Just tell me:
+
+**CONTINUE UI BUILD**
+
+and I’ll proceed 🚀

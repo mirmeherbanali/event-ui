@@ -1,0 +1,47 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <h3 class="logo">Event Booking</h3>
+
+    <mat-nav-list>
+
+      <!-- USER MENU -->
+      <ng-container *ngIf="!isAdmin">
+        <a mat-list-item
+           routerLink="/"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }"
+           ariaCurrentWhenActive="page">
+          Calendar
+        </a>
+
+        <a mat-list-item
+           routerLink="/preferences"
+           routerLinkActive="active">
+          Preferences
+        </a>
+      </ng-container>
+
+      <!-- ADMIN MENU -->
+      <ng-container *ngIf="isAdmin">
+        <a mat-list-item
+           routerLink="/admin"
+           routerLinkActive="active">
+          Admin
+        </a>
+      </ng-container>
+
+      <a mat-list-item (click)="logout()">Logout</a>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <span>Event Booking App</span>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

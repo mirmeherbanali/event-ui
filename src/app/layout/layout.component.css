@@ -1,0 +1,17 @@
+.layout-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 220px;
+  padding: 10px;
+}
+
+.logo {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.content {
+  padding: 20px;
+}

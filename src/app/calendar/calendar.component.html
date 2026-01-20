@@ -1,0 +1,69 @@
+<div class="calendar-header">
+  <button mat-raised-button (click)="prevWeek()">⬅ Prev</button>
+  <h3>Week of {{ currentStartDate | date: 'mediumDate' }}</h3>
+  <button mat-raised-button (click)="nextWeek()">Next ➡</button>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select
+      [(value)]="selectedCategory"
+      (selectionChange)="onCategoryChange($event.value)">
+      
+      <mat-option [value]="0">All</mat-option>
+      <mat-option *ngFor="let c of categories" [value]="c.id">
+        {{ c.name }}
+      </mat-option>
+
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!-- LOADER -->
+<div *ngIf="loading" class="loader">
+  <mat-spinner></mat-spinner>
+</div>
+
+<!-- GRID -->
+<div class="grid" *ngIf="!loading">
+
+  <mat-card
+    *ngFor="let slot of filteredSlots"
+    class="slot-card"
+    [class.booked]="slot.is_booked">
+
+    <h3>{{ slot.category_name }}</h3>
+
+    <p>{{ slot.start_time | date:'short' }}</p>
+
+    <span class="status available" *ngIf="!slot.is_booked">Available</span>
+    <span class="status booked" *ngIf="slot.is_booked">Booked</span>
+
+    <button
+      mat-raised-button
+      color="primary"
+      *ngIf="!slot.is_booked"
+      [disabled]="actionSlotId === slot.id"
+      (click)="book(slot.id)">
+      {{ actionSlotId === slot.id ? 'Booking...' : 'Book' }}
+    </button>
+
+    <button
+      mat-raised-button
+      color="warn"
+      *ngIf="slot.is_booked"
+      [disabled]="actionSlotId === slot.id"
+      (click)="unsubscribe(slot.id)">
+      {{ actionSlotId === slot.id ? 'Removing...' : 'Unsubscribe' }}
+    </button>
+
+  </mat-card>
+
+</div>
+
+<!-- EMPTY -->
+<div *ngIf="!loading && !filteredSlots.length" class="empty">
+  No slots found
+</div>
